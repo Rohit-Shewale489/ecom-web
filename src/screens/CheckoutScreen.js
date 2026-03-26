@@ -1,12 +1,16 @@
-import React, { useState } from 'react';
-import {
-  View, Text, TouchableOpacity, ScrollView, StyleSheet, StatusBar, Alert,
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SIZES, FONTS, SHADOWS } from '../theme/theme';
-import { useCart } from '../context/CartContext';
+import { useState } from 'react';
+import {
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Text, TouchableOpacity,
+    View
+} from 'react-native';
 import { useAuth } from '../context/AuthContext';
+import { useCart } from '../context/CartContext';
 import { useOrders } from '../context/OrderContext';
+import { COLORS, FONTS, SHADOWS, SIZES } from '../theme/theme';
 
 const PAYMENT_METHODS = [
   { id: 'upi', label: 'UPI', icon: 'phone-portrait', desc: 'Google Pay, PhonePe, Paytm' },
@@ -16,7 +20,7 @@ const PAYMENT_METHODS = [
 
 const CheckoutScreen = ({ navigation }) => {
   const { cartItems, getCartTotal, getOriginalTotal, clearCart } = useCart();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
   const { placeOrder } = useOrders();
   const [selectedAddress, setSelectedAddress] = useState(0);
   const [selectedPayment, setSelectedPayment] = useState('upi');
@@ -36,6 +40,19 @@ const CheckoutScreen = ({ navigation }) => {
   const deliveryFee = getCartTotal() >= 499 ? 0 : 49;
   const total = getCartTotal() + deliveryFee;
   const savings = getOriginalTotal() - getCartTotal();
+
+  if (!isAuthenticated) {
+    return (
+      <View style={styles.authRequiredContainer}>
+        <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
+        <Text style={styles.authRequiredTitle}>Login Required</Text>
+        <Text style={styles.authRequiredSubtext}>Please sign in to continue to checkout.</Text>
+        <TouchableOpacity style={styles.authRequiredBtn} onPress={() => navigation.navigate('Login')}>
+          <Text style={styles.authRequiredBtnText}>Go to Login</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
 
   const handlePlaceOrder = async () => {
     setIsProcessing(true);
@@ -403,6 +420,37 @@ const styles = StyleSheet.create({
     color: COLORS.white,
     fontSize: SIZES.fontLg,
     ...FONTS.bold,
+  },
+  authRequiredContainer: {
+    flex: 1,
+    justifyContent: 'center',
+    alignItems: 'center',
+    backgroundColor: COLORS.background,
+    paddingHorizontal: SIZES.lg,
+  },
+  authRequiredTitle: {
+    fontSize: SIZES.fontHero,
+    color: COLORS.textPrimary,
+    ...FONTS.bold,
+    marginBottom: 12,
+  },
+  authRequiredSubtext: {
+    color: COLORS.textSecondary,
+    fontSize: SIZES.fontMd,
+    ...FONTS.regular,
+    textAlign: 'center',
+    marginBottom: SIZES.lg,
+  },
+  authRequiredBtn: {
+    backgroundColor: COLORS.primary,
+    paddingHorizontal: 28,
+    paddingVertical: 14,
+    borderRadius: SIZES.radiusMd,
+  },
+  authRequiredBtnText: {
+    color: COLORS.white,
+    ...FONTS.bold,
+    fontSize: SIZES.fontMd,
   },
 });
 

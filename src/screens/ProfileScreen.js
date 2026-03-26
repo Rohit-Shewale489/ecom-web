@@ -1,17 +1,22 @@
-import React from 'react';
-import {
-  View, Text, TouchableOpacity, ScrollView, StyleSheet, StatusBar,
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SIZES, FONTS, SHADOWS } from '../theme/theme';
+import { useState } from 'react';
+import {
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Text, TouchableOpacity,
+    View,
+} from 'react-native';
 import { useAuth } from '../context/AuthContext';
 import { useOrders } from '../context/OrderContext';
 import { useWishlist } from '../context/WishlistContext';
+import { COLORS, FONTS, SHADOWS, SIZES } from '../theme/theme';
 
 const ProfileScreen = ({ navigation }) => {
   const { user, isAuthenticated, logout } = useAuth();
   const { orders } = useOrders();
   const { wishlistItems } = useWishlist();
+  const [isDarkMode, setIsDarkMode] = useState(false);
 
   if (!isAuthenticated) {
     return (
@@ -63,7 +68,7 @@ const ProfileScreen = ({ navigation }) => {
   ];
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, isDarkMode && styles.containerDark]}>
       <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
       <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 30 }}>
         {/* Profile Header */}
@@ -112,7 +117,13 @@ const ProfileScreen = ({ navigation }) => {
                     styles.menuItem,
                     iIdx < section.items.length - 1 && styles.menuItemBorder,
                   ]}
-                  onPress={() => item.screen && navigation.navigate(item.screen)}
+                  onPress={() => {
+                    if (item.toggle && item.label === 'Dark Mode') {
+                      setIsDarkMode(prev => !prev);
+                    } else if (item.screen) {
+                      navigation.navigate(item.screen);
+                    }
+                  }}
                 >
                   <View style={styles.menuItemLeft}>
                     <View style={styles.menuIconContainer}>
@@ -125,6 +136,9 @@ const ProfileScreen = ({ navigation }) => {
                       <View style={styles.countBadge}>
                         <Text style={styles.countText}>{item.count}</Text>
                       </View>
+                    )}
+                    {item.toggle && (
+                      <Text style={styles.menuItemValue}>{isDarkMode ? 'On' : 'Off'}</Text>
                     )}
                     {item.value && (
                       <Text style={styles.menuItemValue}>{item.value}</Text>
@@ -153,6 +167,9 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: COLORS.background,
+  },
+  containerDark: {
+    backgroundColor: COLORS.darkBg,
   },
   loginPrompt: {
     flex: 1,

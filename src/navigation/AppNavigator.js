@@ -1,25 +1,24 @@
-import React from 'react';
-import { View, StyleSheet } from 'react-native';
-import { NavigationContainer } from '@react-navigation/native';
-import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { createStackNavigator } from '@react-navigation/stack';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SIZES, FONTS, SHADOWS } from '../theme/theme';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { StyleSheet } from 'react-native';
 import { useCart } from '../context/CartContext';
+import { COLORS, FONTS, SHADOWS } from '../theme/theme';
 
 // Screens
-import HomeScreen from '../screens/HomeScreen';
-import CategoriesScreen from '../screens/CategoriesScreen';
 import CartScreen from '../screens/CartScreen';
-import ProfileScreen from '../screens/ProfileScreen';
-import ProductListScreen from '../screens/ProductListScreen';
-import ProductDetailScreen from '../screens/ProductDetailScreen';
+import CategoriesScreen from '../screens/CategoriesScreen';
 import CheckoutScreen from '../screens/CheckoutScreen';
+import HomeScreen from '../screens/HomeScreen';
+import LoginScreen from '../screens/LoginScreen';
+import NotificationsScreen from '../screens/NotificationsScreen';
 import OrderConfirmationScreen from '../screens/OrderConfirmationScreen';
 import OrderHistoryScreen from '../screens/OrderHistoryScreen';
-import LoginScreen from '../screens/LoginScreen';
+import ProductDetailScreen from '../screens/ProductDetailScreen';
+import ProductListScreen from '../screens/ProductListScreen';
+import ProfileScreen from '../screens/ProfileScreen';
 import WishlistScreen from '../screens/WishlistScreen';
-import NotificationsScreen from '../screens/NotificationsScreen';
 
 const Stack = createStackNavigator();
 const Tab = createBottomTabNavigator();
@@ -65,6 +64,7 @@ const TabNavigator = () => {
           let iconName;
           if (route.name === 'HomeTab') iconName = focused ? 'home' : 'home-outline';
           else if (route.name === 'CategoriesTab') iconName = focused ? 'grid' : 'grid-outline';
+          else if (route.name === 'WishlistTab') iconName = focused ? 'heart' : 'heart-outline';
           else if (route.name === 'CartTab') iconName = focused ? 'bag-handle' : 'bag-handle-outline';
           else if (route.name === 'ProfileTab') iconName = focused ? 'person' : 'person-outline';
           return <Ionicons name={iconName} size={24} color={color} />;
@@ -79,6 +79,7 @@ const TabNavigator = () => {
     >
       <Tab.Screen name="HomeTab" component={HomeStack} options={{ tabBarLabel: 'Home' }} />
       <Tab.Screen name="CategoriesTab" component={CategoriesStack} options={{ tabBarLabel: 'Categories' }} />
+      <Tab.Screen name="WishlistTab" component={WishlistScreen} options={{ tabBarLabel: 'Wishlist' }} />
       <Tab.Screen name="CartTab" component={CartStack} options={{ tabBarLabel: 'Cart' }} />
       <Tab.Screen name="ProfileTab" component={ProfileStack} options={{ tabBarLabel: 'Profile' }} />
     </Tab.Navigator>

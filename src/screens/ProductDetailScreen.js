@@ -1,13 +1,19 @@
-import React, { useState, useRef } from 'react';
-import {
-  View, Text, ScrollView, Image, TouchableOpacity, StyleSheet,
-  Dimensions, FlatList, StatusBar, Animated,
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SIZES, FONTS, SHADOWS } from '../theme/theme';
-import { reviews } from '../data/products';
+import { useState } from 'react';
+import {
+    Dimensions,
+    Image,
+    ScrollView,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
+} from 'react-native';
 import { useCart } from '../context/CartContext';
 import { useWishlist } from '../context/WishlistContext';
+import { reviews } from '../data/products';
+import { COLORS, FONTS, SHADOWS, SIZES } from '../theme/theme';
 
 const { width } = Dimensions.get('window');
 
@@ -21,6 +27,16 @@ const ProductDetailScreen = ({ navigation, route }) => {
   const inCart = isInCart(product.id);
 
   const productReviews = reviews.filter(r => r.productId === product.id);
+
+  const handleShare = async () => {
+    try {
+      await Share.share({
+        message: `${product.name} for ₹${product.price.toLocaleString()} - ${product.description}`,
+      });
+    } catch (error) {
+      console.error('Share failed:', error);
+    }
+  };
 
   const renderStars = (rating) => {
     const stars = [];
@@ -54,7 +70,7 @@ const ProductDetailScreen = ({ navigation, route }) => {
               color={inWishlist ? COLORS.accent : COLORS.textPrimary}
             />
           </TouchableOpacity>
-          <TouchableOpacity style={styles.headerBtn} onPress={() => {}}>
+          <TouchableOpacity style={styles.headerBtn} onPress={handleShare}>
             <Ionicons name="share-social-outline" size={22} color={COLORS.textPrimary} />
           </TouchableOpacity>
         </View>

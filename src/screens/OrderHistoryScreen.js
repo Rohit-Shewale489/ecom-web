@@ -1,10 +1,14 @@
-import React from 'react';
-import {
-  View, Text, FlatList, TouchableOpacity, StyleSheet, StatusBar,
-} from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SIZES, FONTS, SHADOWS } from '../theme/theme';
+import {
+    FlatList,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
+} from 'react-native';
 import { useOrders } from '../context/OrderContext';
+import { COLORS, FONTS, SHADOWS, SIZES } from '../theme/theme';
 
 const STATUS_CONFIG = {
   confirmed: { color: COLORS.info, icon: 'checkmark-circle', label: 'Confirmed' },
@@ -51,7 +55,10 @@ const OrderHistoryScreen = ({ navigation }) => {
                order.paymentMethod === 'card' ? 'Card' : 'COD'}
             </Text>
           </View>
-          <TouchableOpacity style={styles.detailsBtn}>
+          <TouchableOpacity
+            style={styles.detailsBtn}
+            onPress={() => navigation.navigate('OrderConfirmation', { order })}
+          >
             <Text style={styles.detailsBtnText}>View Details</Text>
             <Ionicons name="chevron-forward" size={14} color={COLORS.primary} />
           </TouchableOpacity>

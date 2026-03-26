@@ -1,11 +1,16 @@
+import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
 import {
-  View, Text, FlatList, TouchableOpacity, StyleSheet, StatusBar,
+    FlatList,
+    StatusBar,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View,
 } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
-import { COLORS, SIZES, FONTS, SHADOWS } from '../theme/theme';
+import { COLORS, FONTS, SHADOWS, SIZES } from '../theme/theme';
 
-const notifications = [
+const initialNotifications = [
   {
     id: '1', type: 'order', icon: 'cube-outline', color: COLORS.primary,
     title: 'Order Shipped!', message: 'Your order #ORD12345 has been shipped and is on its way.',
@@ -34,6 +39,12 @@ const notifications = [
 ];
 
 const NotificationsScreen = ({ navigation }) => {
+  const [notifications, setNotifications] = React.useState(initialNotifications);
+
+  const markAllRead = () => {
+    setNotifications(prev => prev.map(n => ({ ...n, read: true })));
+  };
+
   const renderItem = ({ item }) => (
     <TouchableOpacity style={[styles.card, !item.read && styles.cardUnread]} activeOpacity={0.7}>
       <View style={[styles.iconContainer, { backgroundColor: item.color + '18' }]}>
@@ -58,7 +69,7 @@ const NotificationsScreen = ({ navigation }) => {
           <Ionicons name="arrow-back" size={24} color={COLORS.textPrimary} />
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Notifications</Text>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={markAllRead}>
           <Text style={styles.markAllText}>Mark all read</Text>
         </TouchableOpacity>
       </View>
